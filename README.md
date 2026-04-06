@@ -1,55 +1,84 @@
-# OpenClaw Agents Docs
+# OpenClaw Staff Pack
 
-Clean public documentation for a multi-agent OpenClaw staff architecture.
+Public, clean, and concrete OpenClaw staff architecture.
 
-This repository contains only:
+This repo is not a dump of a private `.openclaw` folder.
+It is a curated pack you can download, inspect, and adapt:
 
-- agent roles
-- orchestration contracts
-- delegation rules
-- runtime surface documentation
+- agent doctrine
+- routing architecture
+- OpenClaw config template
+- Forge + OpenClaude runtime notes
+- installable public overlay for an existing OpenClaw setup
 
-This repository intentionally excludes:
+It intentionally excludes:
 
 - product projects
 - private notes
 - personal memory
-- runtime state
-- credentials and local paths
+- runtime logs and state
+- credentials, tokens, and local secrets
 
 ## Topology
 
 ```mermaid
 flowchart TD
-    User[Operator] --> Sage[Sage<br/>Chief of Staff]
+    Operator[Operator] --> Sage[Sage<br/>Chief of Staff]
     Sage --> Arsene[Arsene<br/>Executive PM]
     Sage --> Alfred[Alfred<br/>Support Ops]
-    Arsene --> Forge[Forge<br/>Builder]
+    Arsene --> Forge[Forge<br/>Builder via OpenClaude]
     Arsene --> Librarian[Librarian<br/>Knowledge]
     Arsene --> Juge[Juge<br/>Quality Gate]
     Arsene --> Explorer[Explorer<br/>Signal Radar]
 ```
 
-## Agents
+## Why This Is Concrete
 
-- [Sage](docs/agents/sage.md): top-level strategist and sole front-door interface
-- [Arsene](docs/agents/arsene.md): execution PM and task architect
-- [Forge](docs/agents/forge.md): implementation specialist
-- [Librarian](docs/agents/librarian.md): durable memory and documentation curator
-- [Juge](docs/agents/juge.md): risk-based reviewer
-- [Explorer](docs/agents/explorer.md): external signal radar
-- [Alfred](docs/agents/alfred.md): support and inbox operations helper
+- You can download the staff pack under [`pack/openclaw`](pack/openclaw)
+- You get a public OpenClaw config template: [`openclaw.public.template.json`](pack/openclaw/openclaw.public.template.json)
+- You get actual agent prompt files under [`pack/openclaw/agents`](pack/openclaw/agents)
+- You get a simple installer: [`install-public-staff.sh`](scripts/install-public-staff.sh)
+- You get specific Forge runtime docs showing how OpenClaw delegates build work to OpenClaude
 
-## Core Rules
+## Quick Start
 
-- One operator-facing interface: Sage
-- One execution orchestrator: Arsene
-- Specialists do not hand work to each other directly
-- Review is risk-based, not mandatory by default
-- Runtime state stays private; documentation can be public
+```bash
+git clone https://github.com/DaMaxime/openclaw-agents-docs.git
+cd openclaw-agents-docs
+./scripts/install-public-staff.sh ~/.openclaw
+```
 
-## Additional Docs
+Then:
 
+1. Review `~/.openclaw/openclaw.public.template.json`
+2. Merge the public staff config into your own `openclaw.json`
+3. Add your provider keys and optional MCP env vars
+4. Start from an existing OpenClaw runtime
+
+## Pack Contents
+
+- [Quickstart](docs/quickstart.md)
+- [Forge + OpenClaude](docs/forge-openclaude.md)
+- [Public Pack Overview](docs/public-pack.md)
 - [Topology](docs/topology.md)
 - [Agent Contracts](docs/agent-contracts.md)
 - [Runtime Surfaces](docs/runtime-surfaces.md)
+
+## Agents
+
+- [Sage](docs/agents/sage.md)
+- [Arsene](docs/agents/arsene.md)
+- [Forge](docs/agents/forge.md)
+- [Librarian](docs/agents/librarian.md)
+- [Juge](docs/agents/juge.md)
+- [Explorer](docs/agents/explorer.md)
+- [Alfred](docs/agents/alfred.md)
+
+## Core Rules
+
+- one operator-facing interface
+- one execution orchestrator
+- specialists do not hand work to each other directly
+- Forge is a leaf builder running through OpenClaude
+- review is risk-based
+- public doctrine stays clean, runtime state stays private

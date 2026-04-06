@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "publicTemplate": true,
+    "description": "Public OpenClaw staff template with no credentials or live bindings"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "opencode-go/glm-5",
+        "fallbacks": [
+          "opencode-go/kimi-k2.5"
+        ]
+      },
+      "workspace": "__OPENCLAW_HOME__/workspace",
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 2,
+        "requireAgentId": true,
+        "maxSpawnDepth": 2,
+        "maxChildrenPerAgent": 2,
+        "runTimeoutSeconds": 900
+      },
+      "skipBootstrap": true,
+      "timeoutSeconds": 900
+    },
+    "list": [
+      {
+        "id": "sage",
+        "default": true,
+        "name": "Sage",
+        "workspace": "__OPENCLAW_HOME__/workspace-sage",
+        "agentDir": "__OPENCLAW_HOME__/agents/sage/agent",
+        "model": "opencode-go/glm-5",
+        "subagents": {
+          "allowAgents": [
+            "arsene"
+          ]
+        }
+      },
+      {
+        "id": "arsene",
+        "name": "Arsene",
+        "workspace": "__OPENCLAW_HOME__/workspace-arsene",
+        "agentDir": "__OPENCLAW_HOME__/agents/arsene/agent",
+        "model": "opencode-go/glm-5",
+        "subagents": {
+          "allowAgents": [
+            "forge",
+            "librarian",
+            "juge",
+            "explorer"
+          ]
+        },
+        "heartbeat": {
+          "every": "30m",
+          "lightContext": true,
+          "isolatedSession": true,
+          "suppressToolErrorWarnings": true
+        }
+      },
+      {
+        "id": "forge",
+        "name": "Forge",
+        "workspace": "__OPENCLAW_HOME__/workspace-forge",
+        "agentDir": "__OPENCLAW_HOME__/agents/forge/agent",
+        "model": "opencode-go/glm-5",
+        "tools": {
+          "exec": {
+            "host": "gateway",
+            "security": "full",
+            "ask": "off"
+          }
+        }
+      },
+      {
+        "id": "librarian",
+        "name": "Librarian",
+        "workspace": "__OPENCLAW_HOME__/workspace-librarian",
+        "agentDir": "__OPENCLAW_HOME__/agents/librarian/agent",
+        "model": "opencode-go/kimi-k2.5"
+      },
+      {
+        "id": "juge",
+        "name": "Juge",
+        "workspace": "__OPENCLAW_HOME__/workspace-juge",
+        "agentDir": "__OPENCLAW_HOME__/agents/juge/agent",
+        "model": "opencode-go/kimi-k2.5"
+      },
+      {
+        "id": "explorer",
+        "name": "Explorer",
+        "workspace": "__OPENCLAW_HOME__/workspace-explorer",
+        "agentDir": "__OPENCLAW_HOME__/agents/explorer/agent",
+        "model": "opencode-go/kimi-k2.5"
+      },
+      {
+        "id": "alfred",
+        "name": "Alfred",
+        "workspace": "__OPENCLAW_HOME__/workspace-alfred",
+        "agentDir": "__OPENCLAW_HOME__/agents/alfred/agent",
+        "model": "opencode-go/kimi-k2.5"
+      }
+    ]
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "brave"
+      }
+    },
+    "sessions": {
+      "visibility": "tree"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "brave": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": "<set-brave-api-key>"
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "brave-search": {
+        "command": "__OPENCLAW_HOME__/workspace-explorer/scripts/openclaw-mcp-brave-search.sh"
+      }
+    }
+  }
+}

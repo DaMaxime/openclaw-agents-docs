@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "brave-search": {
+      "command": "__OPENCLAW_HOME__/workspace-explorer/scripts/openclaw-mcp-brave-search.sh"
+    }
+  }
+}
